@@ -1,6 +1,6 @@
 id=hyperhide
 name=HyperHide（系统状态只读审计）
-version=v0.5.0
-versionCode=500
+version=v0.6.0
+versionCode=600
 author=HyperHide 项目
-description=中文只读诊断：设备启动链、HyperOS 服务与 Root / 应用兼容性只读审计；不修改或伪装系统安全状态。
+description=中文只读诊断：启动链、HyperOS 服务与 Root / 应用兼容性审计；不修改或伪装系统安全状态。
