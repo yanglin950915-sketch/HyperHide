@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# HyperHide v0.4.0 - read-only HyperOS / Android interface audit.
+# HyperHide v0.5.0 - read-only HyperOS / Android interface audit.
 OUT="${1:-/data/adb/hyperhide/hyperos-interface-report.txt}"
 OUTDIR="$(dirname "$OUT")"
 mkdir -p "$OUTDIR" || exit 1
@@ -69,7 +69,7 @@ probe_dump() {
 {
   echo "HyperHide HyperOS 接口审计（只读）"
   echo "生成时间：$(date '+%F %T')"
-  echo "模块版本：v0.4.0"
+  echo "模块版本：v0.5.0"
   echo
 
   echo "[设备与系统版本]"
