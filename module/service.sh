@@ -17,7 +17,7 @@ log() {
   echo "[$(date '+%F %T')] $*" >> "$LOG"
 }
 
-log "service: started v0.4.1"
+log "service: started v0.5.0"
 
 until [ "$(getprop sys.boot_completed)" = "1" ]; do
   sleep 2
@@ -46,9 +46,11 @@ run_stage "基础设备审计" "$MODDIR/scripts/audit.sh" "$LOGDIR/latest-report
 BASE_RC=$?
 run_stage "HyperOS 接口审计" "$MODDIR/scripts/hyperos_interfaces.sh" "$LOGDIR/hyperos-interface-report.txt"
 INTERFACE_RC=$?
+run_stage "Root / 应用兼容性审计" "$MODDIR/scripts/compatibility_audit.sh" "$LOGDIR/compatibility-report.txt"
+COMPAT_RC=$?
 
-if [ "$BASE_RC" -eq 0 ] && [ "$INTERFACE_RC" -eq 0 ]; then
+if [ "$BASE_RC" -eq 0 ] && [ "$INTERFACE_RC" -eq 0 ] && [ "$COMPAT_RC" -eq 0 ]; then
   log "service: all audit stages completed successfully"
 else
-  log "service: completed with errors; base_exit=$BASE_RC; interface_exit=$INTERFACE_RC"
+  log "service: completed with errors; base_exit=$BASE_RC; interface_exit=$INTERFACE_RC; compatibility_exit=$COMPAT_RC"
 fi
