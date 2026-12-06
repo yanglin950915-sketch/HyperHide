@@ -15,7 +15,7 @@ KernelSU 模块，面向 Xiaomi 17 Pro（pandora）及兼容的 HyperOS / Androi
 - 对 Key Attestation 只检查相关服务是否注册，不创建密钥、不请求证明证书、不读取密钥材料，也不宣称硬件证明通过。
 - 记录每个审计阶段的开始、结束、耗时、退出码和报告文件状态。
 - 支持开机后自动审计，以及 KernelSU 管理器中的手动 Action 审计。
-- GitHub Actions 自动执行 Shell 语法检查并打包 KernelSU ZIP。
+- GitHub Actions 自动执行 Shell 语法、ZIP 根目录和 CRC 完整性检查；手动触发构建时会将真正的模块 ZIP 发布到 GitHub Releases，避免误装 Actions artifact 外层压缩包。
 
 ## 安全边界
 
@@ -38,7 +38,7 @@ HyperHide 不修改系统属性、Settings、启动链、FRP 或系统服务状�
 
 ## 安装与使用
 
-1. 在 GitHub Actions 的成功构建记录中下载 `HyperHide-KernelSU` artifact。
+1. 从 GitHub Releases 下载 `HyperHide-KernelSU-v0.4.1.zip`（Release 资产是可直接安装包；不要安装 Actions 页面下载的外层 artifact ZIP）。
 2. 在 KernelSU 管理器中选择 ZIP 安装。
 3. 重启设备，等待系统启动完成后自动生成报告。
 4. 也可以在 KernelSU 模块页面使用 Action 手动重新审计。
