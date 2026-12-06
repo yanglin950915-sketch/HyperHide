@@ -1,6 +1,6 @@
 id=hyperhide
 name=HyperHide（系统状态只读审计）
 version=v0.4.1
-versionCode=400
+versionCode=401
 author=HyperHide 项目
 description=中文只读诊断：设备启动状态、HyperOS 安全服务注册、有限 dump 与审计日志；不修改系统安全状态。
