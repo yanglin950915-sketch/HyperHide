@@ -1,0 +1,6 @@
+id=hyperhide
+name=HyperHide
+version=v0.2.0
+versionCode=200
+author=HyperHide Project
+description=Read-only HyperOS boot-state and Settings interface diagnostics for KernelSU.
