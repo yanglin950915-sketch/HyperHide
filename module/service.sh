@@ -17,7 +17,7 @@ log() {
   echo "[$(date '+%F %T')] $*" >> "$LOG"
 }
 
-log "service: started v0.3.0"
+log "service: started v0.4.0"
 
 until [ "$(getprop sys.boot_completed)" = "1" ]; do
   sleep 2
