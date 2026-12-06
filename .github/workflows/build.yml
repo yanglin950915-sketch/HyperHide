@@ -47,7 +47,7 @@ jobs:
           unzip -p dist/HyperHide-KernelSU-v0.4.1.zip module.prop | grep -q '^version=v0.4.1
 
       - name: 发布可直接安装的 ZIP（仅手动触发）
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
