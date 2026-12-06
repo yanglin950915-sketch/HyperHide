@@ -1,10 +1,35 @@
 #!/system/bin/sh
 MODDIR=${0%/*}
 LOGDIR=/data/adb/hyperhide
-mkdir -p "$LOGDIR"
-echo "Running read-only HyperOS diagnostics..."
-/system/bin/sh "$MODDIR/scripts/audit.sh" "$LOGDIR/latest-report.txt" || exit $?
-/system/bin/sh "$MODDIR/scripts/hyperos_interfaces.sh" "$LOGDIR/hyperos-interface-report.txt" || exit $?
-echo "Reports generated:"
+mkdir -p "$LOGDIR" || exit 1
+LOG="$LOGDIR/hyperhide.log"
+
+echo "正在执行 HyperHide 只读审计……"
+echo "[$(date '+%F %T')] action: manual audit started" >> "$LOG"
+
+run_stage() {
+  NAME="$1"
+  SCRIPT="$2"
+  OUTPUT="$3"
+  START="$(date +%s)"
+  echo "[$(date '+%F %T')] action: $NAME started" >> "$LOG"
+  /system/bin/sh "$SCRIPT" "$OUTPUT" >> "$LOG" 2>&1
+  RC=$?
+  END="$(date +%s)"
+  ELAPSED=$((END - START))
+  if [ "$RC" -eq 0 ] && [ -s "$OUTPUT" ]; then
+    echo "[$(date '+%F %T')] action: $NAME success; duration=${ELAPSED}s" >> "$LOG"
+  else
+    echo "[$(date '+%F %T')] action: $NAME failed; exit=$RC; duration=${ELAPSED}s" >> "$LOG"
+  fi
+  return "$RC"
+}
+
+run_stage "基础设备审计" "$MODDIR/scripts/audit.sh" "$LOGDIR/latest-report.txt" || exit $?
+run_stage "HyperOS 接口审计" "$MODDIR/scripts/hyperos_interfaces.sh" "$LOGDIR/hyperos-interface-report.txt" || exit $?
+
+echo "审计完成，报告位置："
 echo "  $LOGDIR/latest-report.txt"
 echo "  $LOGDIR/hyperos-interface-report.txt"
+echo "运行日志：$LOG"
+echo "[$(date '+%F %T')] action: manual audit completed successfully" >> "$LOG"
