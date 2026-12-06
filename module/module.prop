@@ -1,6 +1,6 @@
 id=hyperhide
-name=HyperHide
-version=v0.2.0
-versionCode=200
-author=HyperHide Project
-description=Read-only HyperOS boot-state and Settings interface diagnostics for KernelSU.
+name=HyperHide（系统状态只读审计）
+version=v0.3.0
+versionCode=300
+author=HyperHide 项目
+description=中文只读诊断：设备启动状态、HyperOS 系统接口与审计日志；不修改系统安全状态。
