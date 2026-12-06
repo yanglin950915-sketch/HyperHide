@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# HyperHide v0.4.0 - read-only device and boot-state audit.
+# HyperHide v0.5.0 - read-only device and boot-state audit.
 OUT="${1:-/data/adb/hyperhide/latest-report.txt}"
 OUTDIR="$(dirname "$OUT")"
 mkdir -p "$OUTDIR" || exit 1
@@ -8,7 +8,7 @@ TMP="${OUT}.tmp"
 {
   echo "HyperHide 设备与启动状态审计（只读）"
   echo "生成时间：$(date '+%F %T')"
-  echo "模块版本：v0.4.0"
+  echo "模块版本：v0.5.0"
   echo
   echo "[设备与系统版本]"
   for p in ro.product.model ro.product.device ro.build.version.release ro.build.version.sdk ro.build.version.incremental ro.build.fingerprint ro.miui.ui.version.name; do
