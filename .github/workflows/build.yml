@@ -24,11 +24,11 @@ jobs:
           test -f module/action.sh
           test -f module/scripts/audit.sh
           test -f module/scripts/hyperos_interfaces.sh
-          grep -q 'version=v0.3.0' module/module.prop
+          grep -q 'version=v0.4.0' module/module.prop
           for f in module/service.sh module/action.sh module/post-fs-data.sh module/customize.sh module/scripts/audit.sh module/scripts/hyperos_interfaces.sh; do
             bash -n "$f"
           done
-          grep -q 'v0.3.0' module/service.sh
+          grep -q 'v0.4.0' module/service.sh
           grep -q '只读' README.md
 
       - name: 打包 KernelSU ZIP
@@ -37,15 +37,15 @@ jobs:
           set -e
           mkdir -p dist
           cd module
-          zip -r ../dist/HyperHide-KernelSU-v0.3.0.zip .
+          zip -r ../dist/HyperHide-KernelSU-v0.4.0.zip .
           cd ..
-          unzip -l dist/HyperHide-KernelSU-v0.3.0.zip
-          unzip -p dist/HyperHide-KernelSU-v0.3.0.zip module.prop | grep -q 'version=v0.3.0'
+          unzip -l dist/HyperHide-KernelSU-v0.4.0.zip
+          unzip -p dist/HyperHide-KernelSU-v0.4.0.zip module.prop | grep -q 'version=v0.4.0'
 
       - name: 上传可安装模块 ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: HyperHide-KernelSU-v0.3.0
-          path: dist/HyperHide-KernelSU-v0.3.0.zip
+          name: HyperHide-KernelSU-v0.4.0
+          path: dist/HyperHide-KernelSU-v0.4.0.zip
           if-no-files-found: error
           retention-days: 30
