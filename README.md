@@ -2,7 +2,7 @@
 
 KernelSU 模块，面向 Xiaomi 17 Pro（pandora）及兼容的 HyperOS / Android 设备的**只读诊断工具**。
 
-## 当前版本：v0.4.0
+## 当前版本：v0.4.1
 
 本模块只读取系统信息，并将诊断结果写入自己的报告目录：
 
@@ -48,4 +48,4 @@ HyperHide 不修改系统属性、Settings、启动链、FRP 或系统服务状�
 
 初始测试设备：Xiaomi 17 Pro，设备代号 `pandora`，HyperOS 4 / Android 17，构建版本 `OS4.0.8.0.XBLCNXM`。
 
-注意：`oem_unlock_allowed` 表示是否允许执行解锁操作，不等于当前 Bootloader 锁定状态。普通系统属性、服务名称和 dumpsys 输出都不是硬件背书的证明结果。v0.4.0 的 Shell 语法和 ZIP 构建会由 GitHub Actions 检查；不同 HyperOS 构建上的接口可用性仍需以设备实际报告为准。
+注意：`oem_unlock_allowed` 表示是否允许执行解锁操作，不等于当前 Bootloader 锁定状态。普通系统属性、服务名称和 dumpsys 输出都不是硬件背书的证明结果。v0.4.1 的 Shell 语法和 ZIP 构建会由 GitHub Actions 检查；不同 HyperOS 构建上的接口可用性仍需以设备实际报告为准。
