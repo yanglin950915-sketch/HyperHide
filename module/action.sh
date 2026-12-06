@@ -4,7 +4,7 @@ LOGDIR=/data/adb/hyperhide
 mkdir -p "$LOGDIR" || exit 1
 LOG="$LOGDIR/hyperhide.log"
 
-echo "正在执行 HyperHide v0.4.1 只读审计……"
+echo "正在执行 HyperHide v0.5.0 只读审计……"
 echo "[$(date '+%F %T')] action: manual audit started" >> "$LOG"
 
 run_stage() {
@@ -27,9 +27,11 @@ run_stage() {
 
 run_stage "基础设备审计" "$MODDIR/scripts/audit.sh" "$LOGDIR/latest-report.txt" || exit $?
 run_stage "HyperOS 接口审计" "$MODDIR/scripts/hyperos_interfaces.sh" "$LOGDIR/hyperos-interface-report.txt" || exit $?
+run_stage "Root / 应用兼容性审计" "$MODDIR/scripts/compatibility_audit.sh" "$LOGDIR/compatibility-report.txt" || exit $?
 
 echo "审计完成，报告位置："
 echo "  $LOGDIR/latest-report.txt"
 echo "  $LOGDIR/hyperos-interface-report.txt"
+echo "  $LOGDIR/compatibility-report.txt"
 echo "运行日志：$LOG"
 echo "[$(date '+%F %T')] action: manual audit completed successfully" >> "$LOG"
