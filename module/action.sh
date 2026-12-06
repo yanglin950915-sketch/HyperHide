@@ -4,7 +4,7 @@ LOGDIR=/data/adb/hyperhide
 mkdir -p "$LOGDIR" || exit 1
 LOG="$LOGDIR/hyperhide.log"
 
-echo "正在执行 HyperHide 只读审计……"
+echo "正在执行 HyperHide v0.4.0 只读审计……"
 echo "[$(date '+%F %T')] action: manual audit started" >> "$LOG"
 
 run_stage() {
