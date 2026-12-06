@@ -25,14 +25,15 @@ jobs:
           test -s module/action.sh
           test -s module/post-fs-data.sh
           test -s module/scripts/audit.sh
+          test -s module/scripts/boot_chain_audit.sh
           test -s module/scripts/hyperos_interfaces.sh
           test -s module/scripts/compatibility_audit.sh
-          grep -qx 'version=v0.5.0' <(grep '^version=' module/module.prop)
-          grep -qx 'versionCode=500' <(grep '^versionCode=' module/module.prop)
-          for f in module/service.sh module/action.sh module/post-fs-data.sh module/customize.sh module/scripts/audit.sh module/scripts/hyperos_interfaces.sh module/scripts/compatibility_audit.sh; do
+          grep -qx 'version=v0.6.0' <(grep '^version=' module/module.prop)
+          grep -qx 'versionCode=600' <(grep '^versionCode=' module/module.prop)
+          for f in module/service.sh module/action.sh module/post-fs-data.sh module/customize.sh module/scripts/audit.sh module/scripts/boot_chain_audit.sh module/scripts/hyperos_interfaces.sh module/scripts/compatibility_audit.sh; do
             bash -n "$f"
           done
-          grep -q 'v0.5.0' module/service.sh
+          grep -q 'v0.6.0' module/service.sh
           grep -q '只读' README.md
 
       - name: 打包并验证 KernelSU ZIP
@@ -40,16 +41,17 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          (cd module && zip -r -X ../dist/HyperHide-KernelSU-v0.5.0.zip .)
-          ZIP="dist/HyperHide-KernelSU-v0.5.0.zip"
+          (cd module && zip -r -X ../dist/HyperHide-KernelSU-v0.6.0.zip .)
+          ZIP="dist/HyperHide-KernelSU-v0.6.0.zip"
           test -s "$ZIP"
           unzip -Z1 "$ZIP" | grep -qx 'module.prop'
           unzip -Z1 "$ZIP" | grep -qx 'customize.sh'
           unzip -Z1 "$ZIP" | grep -qx 'service.sh'
           unzip -Z1 "$ZIP" | grep -qx 'post-fs-data.sh'
           unzip -Z1 "$ZIP" | grep -qx 'scripts/compatibility_audit.sh'
-          unzip -p "$ZIP" module.prop | grep -qx 'version=v0.5.0'
-          unzip -p "$ZIP" module.prop | grep -qx 'versionCode=500'
+          unzip -Z1 "$ZIP" | grep -qx 'scripts/boot_chain_audit.sh'
+          unzip -p "$ZIP" module.prop | grep -qx 'version=v0.6.0'
+          unzip -p "$ZIP" module.prop | grep -qx 'versionCode=600'
           unzip -t "$ZIP"
           echo "Installable module ZIP size: $(stat -c%s "$ZIP") bytes"
           sha256sum "$ZIP"
@@ -61,18 +63,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          TAG="v0.5.0"
-          FILE="dist/HyperHide-KernelSU-v0.5.0.zip"
+          TAG="v0.6.0"
+          FILE="dist/HyperHide-KernelSU-v0.6.0.zip"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$FILE" --clobber
           else
-            gh release create "$TAG" "$FILE" --title "HyperHide v0.5.0" --notes "KernelSU 可直接安装模块 ZIP。请下载资产 HyperHide-KernelSU-v0.5.0.zip；不要安装 Actions artifact 外层压缩包。"
+            gh release create "$TAG" "$FILE" --title "HyperHide v0.6.0" --notes "KernelSU 可直接安装模块 ZIP。请下载资产 HyperHide-KernelSU-v0.6.0.zip；不要安装 Actions artifact 外层压缩包。"
           fi
 
       - name: 上传构建备份 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HyperHide-KernelSU-v0.5.0
-          path: dist/HyperHide-KernelSU-v0.5.0.zip
+          name: HyperHide-KernelSU-v0.6.0
+          path: dist/HyperHide-KernelSU-v0.6.0.zip
           if-no-files-found: error
           retention-days: 30
