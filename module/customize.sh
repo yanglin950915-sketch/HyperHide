@@ -1,6 +1,6 @@
 #!/system/bin/sh
 ui_print "************************************"
-ui_print " HyperHide v0.4.0"
+ui_print " HyperHide v0.4.1"
 ui_print " HyperOS 系统状态只读审计模块"
 ui_print "************************************"
 ui_print "- 采集设备与启动状态信息"
