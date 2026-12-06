@@ -1,0 +1,44 @@
+name: Build HyperHide KernelSU ZIP
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate module files
+        shell: bash
+        run: |
+          test -f module/module.prop
+          test -f module/service.sh
+          test -f module/scripts/audit.sh
+          test -f module/scripts/hyperos_interfaces.sh
+          grep -q 'version=v0.2.0' module/module.prop
+          bash -n module/service.sh
+          bash -n module/action.sh
+          bash -n module/post-fs-data.sh
+          bash -n module/scripts/audit.sh
+          bash -n module/scripts/hyperos_interfaces.sh
+
+      - name: Package KernelSU module
+        run: |
+          mkdir -p dist
+          cd module
+          zip -r ../dist/HyperHide-KernelSU-v0.2.0.zip .
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HyperHide-KernelSU
+          path: dist/HyperHide-KernelSU-v0.2.0.zip
+          if-no-files-found: error
+          retention-days: 30
